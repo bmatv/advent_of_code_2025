@@ -1,6 +1,12 @@
 use std::fs;
 
 fn main() {
+    let a = 1;
+    let b = 2;
+    let c = a + b;
+    let txt = "Hello world".to_string();
+    println!("{}, {}", txt, c);
+
     let file = fs::read("data-1.txt").unwrap();
     let lines: Vec<&[u8]> = file.split(|b| *b == b'\n').collect();
     // check what the first byte is and swap it to + or -: L = -, R = +
@@ -20,29 +26,32 @@ fn main() {
     let mut sum = 50;
     let mut nzeros = 0;
     values.iter().for_each(|val| {
-        let norm_val = val % 100;
-        sum += norm_val;
-        println!("value in: {}, norm value {}", val, norm_val);
+        println!("===ITERATION=== [val = {}]", val);
+        let sum_init = sum;
+        sum += val;
+        if sum == 0 {
+            nzeros += 1
+        };
+        println!("sum = {}", sum);
+        nzeros += sum.abs() / 100; // this should take care of the 0 result case
+        sum %= 100;
+        println!("sum after %100 = {}", sum);
         if sum < 0 {
             sum = 100 + sum;
             println!("{}; sum = {}", val, sum);
-            if sum == 0 {
-                nzeros += 1;
-                println!("zero found!")
-            }
+            if sum_init != 0 {
+                // skip nzeros addtions if we started with 0
+                nzeros += 1
+            };
         } else if sum > 99 {
             sum = sum % 100;
+            if sum_init != 0 {
+                // skip nzeros addtions if we started with 0
+                nzeros += 1
+            };
             println!("{}; sum = {}", val, sum);
-            if sum == 0 {
-                nzeros += 1;
-                println!("zero found!")
-            }
         } else {
             println!("{}, sum = {}", val, sum);
-            if sum == 0 {
-                nzeros += 1;
-                println!("zero found!")
-            }
         };
     });
 
