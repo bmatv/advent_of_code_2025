@@ -1,13 +1,7 @@
 use std::fs;
 
 fn main() {
-    let a = 1;
-    let b = 2;
-    let c = a + b;
-    let txt = "Hello world".to_string();
-    println!("{}, {}", txt, c);
-
-    let file = fs::read("data-1.txt").unwrap();
+    let file = fs::read("data-test.txt").unwrap();
     let lines: Vec<&[u8]> = file.split(|b| *b == b'\n').collect();
     // check what the first byte is and swap it to + or -: L = -, R = +
     let values: Vec<i32> = lines
@@ -28,13 +22,15 @@ fn main() {
     values.iter().for_each(|val| {
         println!("===ITERATION=== [val = {}]", val);
         let sum_init = sum;
-        sum += val;
+        sum += val % 100;
+
+        println!("sum = {}", sum);
+        nzeros += val.abs() / 100; // this should take care of the 0 result case
         if sum == 0 {
             nzeros += 1
         };
-        println!("sum = {}", sum);
-        nzeros += sum.abs() / 100; // this should take care of the 0 result case
         sum %= 100;
+
         println!("sum after %100 = {}", sum);
         if sum < 0 {
             sum = 100 + sum;
